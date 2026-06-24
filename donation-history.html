@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation History – FoodBridge</title>
+</head>
+<body>
+    <p style="text-align: center; margin-top: 100px; font-family: sans-serif; color: #666;">Redirecting to your Donation History log...</p>
+    <script>
+        const user = JSON.parse(localStorage.getItem('foodbridge_currentUser'));
+        if (user) {
+            if (user.role === 'donor') {
+                window.location.replace('donor-dashboard.html#donations');
+            } else if (user.role === 'receiver') {
+                window.location.replace('receiver-dashboard.html#requests');
+            } else if (user.role === 'admin') {
+                window.location.replace('admin-dashboard.html#donations');
+            }
+        } else {
+            window.location.replace('index.html');
+        }
+    </script>
+</body>
+</html>

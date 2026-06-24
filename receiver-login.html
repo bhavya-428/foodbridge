@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receiver Portal – FoodBridge</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body id="receiver-login-page">
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <i class="fa-solid fa-handshake-angle"></i>Food<span class="logo-accent">Bridge</span>
+                </a>
+                <button class="nav-toggle" aria-label="Toggle Navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="donor-login.html">Donor</a></li>
+                    <li><a href="receiver-login.html" class="active">Receiver</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="admin-login.html">Admin</a></li>
+                    <li class="nav-auth-mobile">
+                        <a href="donor-login.html" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.85rem;">Donate Food</a>
+                        <a href="receiver-login.html" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem; background-color: var(--secondary)">Find Food</a>
+                    </li>
+                </ul>
+                <div class="nav-auth">
+                    <a href="donor-login.html" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.85rem;">Donate Food</a>
+                    <a href="receiver-login.html" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem; background-color: var(--secondary)">Find Food</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Auth Wrapper -->
+    <div class="auth-wrapper">
+        <div class="auth-container">
+            
+            <!-- LOGIN VIEW -->
+            <div id="login-view">
+                <div class="auth-header">
+                    <h2>Receiver Login</h2>
+                    <p>NGOs and Shelters portal login</p>
+                </div>
+                <form id="receiver-login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" class="form-control" placeholder="hope@foodbridge.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Log In</button>
+                </form>
+                <div class="auth-toggle">
+                    Don't have an NGO account? <span onclick="toggleAuthView(false)">Register here</span>
+                </div>
+            </div>
+
+            <!-- REGISTRATION VIEW -->
+            <div id="register-view" style="display: none;">
+                <div class="auth-header">
+                    <h2>Receiver Registration</h2>
+                    <p>Register your community organization with FoodBridge</p>
+                </div>
+                <form id="receiver-register-form">
+                    <div class="form-group">
+                        <label for="reg-org">Organization Name</label>
+                        <input type="text" id="reg-org" class="form-control" placeholder="Hope Shelter & NGO" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-contact">Contact Person Name</label>
+                            <input type="text" id="reg-contact" class="form-control" placeholder="Sarah Jenkins" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-phone">Phone Number</label>
+                            <input type="tel" id="reg-phone" class="form-control" placeholder="9876543212" pattern="[0-9]{10}" title="Please enter a valid 10-digit phone number" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-email">Email Address</label>
+                            <input type="email" id="reg-email" class="form-control" placeholder="hope@foodbridge.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-served">Est. People Served / Day</label>
+                            <input type="number" id="reg-served" class="form-control" placeholder="150" min="1" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-address">Full Address / Center Location</label>
+                        <input type="text" id="reg-address" class="form-control" placeholder="78 Compassion Avenue, South Area" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Password</label>
+                        <input type="password" id="reg-password" class="form-control" placeholder="••••••••" minlength="6" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Create Account</button>
+                </form>
+                <div class="auth-toggle">
+                    Already have an NGO account? <span onclick="toggleAuthView(true)">Log in here</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3>FoodBridge</h3>
+                    <p>Connecting surplus food suppliers directly with local community organizations and shelters to combat hunger and reduce carbon footprint.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Support Portal</h4>
+                    <ul>
+                        <li><a href="donor-login.html">Donor Registration</a></li>
+                        <li><a href="receiver-login.html">Receiver Registration</a></li>
+                        <li><a href="admin-login.html">Admin Login</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FoodBridge. All rights reserved.</p>
+                <div class="footer-policy">
+                    <a href="#" style="margin-right: 15px">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Scripts -->
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Check session on load
+        Auth.redirectIfLoggedIn();
+
+        function toggleAuthView(showLogin) {
+            const login = document.getElementById('login-view');
+            const register = document.getElementById('register-view');
+            if (showLogin) {
+                login.style.display = 'block';
+                register.style.display = 'none';
+            } else {
+                login.style.display = 'none';
+                register.style.display = 'block';
+            }
+        }
+
+        // Form handlers
+        document.getElementById('receiver-login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const pass = document.getElementById('login-password').value;
+
+            const res = Auth.loginReceiver(email, pass);
+            if (res.success) {
+                showNotification("Welcome back!", "Redirecting to receiver console...", "success");
+                setTimeout(() => window.location.href = 'receiver-dashboard.html', 1000);
+            } else {
+                showNotification("Login Failed", res.message, "error");
+            }
+        });
+
+        document.getElementById('receiver-register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const orgName = document.getElementById('reg-org').value;
+            const contactPerson = document.getElementById('reg-contact').value;
+            const phone = document.getElementById('reg-phone').value;
+            const email = document.getElementById('reg-email').value;
+            const address = document.getElementById('reg-address').value;
+            const peopleServed = document.getElementById('reg-served').value;
+            const pass = document.getElementById('reg-password').value;
+
+            const res = Auth.registerReceiver(orgName, contactPerson, phone, email, address, peopleServed, pass);
+            if (res.success) {
+                showNotification("Registration Successful!", "Creating session and redirecting...", "success");
+                setTimeout(() => window.location.href = 'receiver-dashboard.html', 1000);
+            } else {
+                showNotification("Registration Failed", res.message, "error");
+            }
+        });
+    </script>
+</body>
+</html>

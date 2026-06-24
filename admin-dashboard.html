@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel – FoodBridge</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body id="admin-dashboard-page">
+
+    <div class="dashboard-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-handshake-angle"></i><span>FoodBridge</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="#" class="active" data-tab="overview">
+                        <i class="fa-solid fa-chart-pie"></i><span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-tab="donors">
+                        <i class="fa-solid fa-users"></i><span>Manage Donors</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-tab="receivers">
+                        <i class="fa-solid fa-handshake"></i><span>Manage Receivers</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-tab="donations">
+                        <i class="fa-solid fa-clipboard-list"></i><span>Manage Donations</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-tab="reports">
+                        <i class="fa-solid fa-file-invoice-dollar"></i><span>Reports</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="#" id="logout-btn" style="color: rgba(255,255,255,0.7); display: flex; align-items: center; gap: 15px; padding: 14px 20px;">
+                    <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Dashboard Header -->
+            <div class="dash-header">
+                <div class="user-info">
+                    <h2>Welcome, <span id="user-display-name">Admin</span></h2>
+                    <span>System Administrator Portal</span>
+                </div>
+                <div class="user-profile-summary">
+                    <div class="user-avatar" id="user-avatar-char">A</div>
+                </div>
+            </div>
+
+            <!-- SECTION 1: OVERVIEW -->
+            <section id="section-overview" class="dash-section active">
+                <div class="dash-stats-grid" style="grid-template-columns: repeat(5, 1fr);">
+                    <div class="dash-stat-card" style="padding: 15px;">
+                        <div>
+                            <div class="stat-value" id="admin-stat-donors">0</div>
+                            <div class="stat-desc">Total Donors</div>
+                        </div>
+                        <div class="stat-icon-wrapper" style="width: 45px; height: 45px; font-size: 1.2rem;">
+                            <i class="fa-solid fa-hotel"></i>
+                        </div>
+                    </div>
+                    <div class="dash-stat-card" style="padding: 15px;">
+                        <div>
+                            <div class="stat-value" id="admin-stat-receivers">0</div>
+                            <div class="stat-desc">Total Receivers</div>
+                        </div>
+                        <div class="stat-icon-wrapper" style="width: 45px; height: 45px; font-size: 1.2rem;">
+                            <i class="fa-solid fa-house-chimney-heart"></i>
+                        </div>
+                    </div>
+                    <div class="dash-stat-card" style="padding: 15px;">
+                        <div>
+                            <div class="stat-value" id="admin-stat-donations">0</div>
+                            <div class="stat-desc">Donations logged</div>
+                        </div>
+                        <div class="stat-icon-wrapper" style="width: 45px; height: 45px; font-size: 1.2rem;">
+                            <i class="fa-solid fa-list-check"></i>
+                        </div>
+                    </div>
+                    <div class="dash-stat-card" style="padding: 15px;">
+                        <div>
+                            <div class="stat-value" id="admin-stat-completed">0</div>
+                            <div class="stat-desc">Completions</div>
+                        </div>
+                        <div class="stat-icon-wrapper" style="width: 45px; height: 45px; font-size: 1.2rem;">
+                            <i class="fa-solid fa-square-check"></i>
+                        </div>
+                    </div>
+                    <div class="dash-stat-card" style="padding: 15px;">
+                        <div>
+                            <div class="stat-value" id="admin-stat-pending">0</div>
+                            <div class="stat-desc">Pending claims</div>
+                        </div>
+                        <div class="stat-icon-wrapper" style="width: 45px; height: 45px; font-size: 1.2rem;">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Registrations row -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                    <div class="dash-card">
+                        <div class="dash-card-header">
+                            <h3>Recent Donors</h3>
+                            <a href="#" onclick="document.querySelector('.sidebar-menu a[data-tab=\'donors\']').click()" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.8rem; border-radius: 6px">Manage</a>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-recent-donors">
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="dash-card">
+                        <div class="dash-card-header">
+                            <h3>Recent Receivers</h3>
+                            <a href="#" onclick="document.querySelector('.sidebar-menu a[data-tab=\'receivers\']').click()" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.8rem; border-radius: 6px">Manage</a>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Organization Name</th>
+                                        <th>Contact Person</th>
+                                        <th>Phone</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-recent-receivers">
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: MANAGE DONORS -->
+            <section id="section-donors" class="dash-section">
+                <div class="dash-card">
+                    <div class="dash-card-header">
+                        <h3>Registered Donors Directory</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Establishment Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Address</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-donors-table">
+                                <!-- Dynamic listings -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: MANAGE RECEIVERS -->
+            <section id="section-receivers" class="dash-section">
+                <div class="dash-card">
+                    <div class="dash-card-header">
+                        <h3>Registered Receiver NGOs Directory</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Organization Name</th>
+                                    <th>Contact Person</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Serves Capacity</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-receivers-table">
+                                <!-- Dynamic listings -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: MANAGE DONATIONS -->
+            <section id="section-donations" class="dash-section">
+                <div class="dash-card">
+                    <div class="dash-card-header">
+                        <h3>All System Donations Log</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Food Title</th>
+                                    <th>Donor Name</th>
+                                    <th>Receiver NGO</th>
+                                    <th>Type</th>
+                                    <th>Qty</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-donations-table">
+                                <!-- Dynamic listings -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: REPORTS -->
+            <section id="section-reports" class="dash-section">
+                <div class="dash-stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="dash-stat-card">
+                        <div>
+                            <div class="stat-value" id="report-meals-served">0</div>
+                            <div class="stat-desc">Meals Served through System</div>
+                        </div>
+                        <div class="stat-icon-wrapper">
+                            <i class="fa-solid fa-mug-hot"></i>
+                        </div>
+                    </div>
+                    <div class="dash-stat-card">
+                        <div>
+                            <div class="stat-value" id="report-completion-rate">0%</div>
+                            <div class="stat-desc">Rescue Completion Rate</div>
+                        </div>
+                        <div class="stat-icon-wrapper">
+                            <i class="fa-solid fa-circle-nodes"></i>
+                        </div>
+                    </div>
+                    <div class="dash-stat-card">
+                        <div style="flex: 1">
+                            <h4 id="report-completed-count" style="font-size: 1.4rem; color: var(--primary)">0 completed</h4>
+                            <p style="font-size: 0.85rem; color: var(--text-muted); font-weight:600">Leftover food listings salvaged.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-row">
+                    <!-- Progress Bar Chart (CSS-based) -->
+                    <div class="dash-card">
+                        <div class="dash-card-header">
+                            <h3>Food Category Distribution</h3>
+                        </div>
+                        <div class="report-bar-chart">
+                            <div class="report-bar-item">
+                                <div class="report-bar-label">
+                                    <span>Vegetarian (Veg) Food Listings</span>
+                                    <span id="val-veg">0 (0%)</span>
+                                </div>
+                                <div class="report-bar-outer">
+                                    <div class="report-bar-inner" id="bar-veg" style="width: 0%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="report-bar-item" style="margin-top: 15px;">
+                                <div class="report-bar-label">
+                                    <span>Non-Vegetarian (Non-Veg) Listings</span>
+                                    <span id="val-nonveg">0 (0%)</span>
+                                </div>
+                                <div class="report-bar-outer">
+                                    <div class="report-bar-inner orange" id="bar-nonveg" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Donor Ranking -->
+                    <div class="dash-card">
+                        <div class="dash-card-header">
+                            <h3>Top Donors</h3>
+                        </div>
+                        <ul id="report-top-donors" style="list-style: none;">
+                            <!-- Dynamic list -->
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JS Scripts -->
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

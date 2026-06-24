@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodBridge – Reducing Food Waste and Feeding Communities</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body id="home-page">
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <i class="fa-solid fa-handshake-angleLogo"></i>Food<span class="logo-accent">Bridge</span>
+                </a>
+                <button class="nav-toggle" aria-label="Toggle Navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="donor-login.html">Donor</a></li>
+                    <li><a href="receiver-login.html">Receiver</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="admin-login.html">Admin</a></li>
+                    <li class="nav-auth-mobile">
+                        <a href="donor-login.html" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.85rem;">Donate Food</a>
+                        <a href="receiver-login.html" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem; background-color: var(--secondary)">Find Food</a>
+                    </li>
+                </ul>
+                <div class="nav-auth">
+                    <a href="donor-login.html" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.85rem;">Donate Food</a>
+                    <a href="receiver-login.html" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem; background-color: var(--secondary)">Find Food</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Food<span>Bridge</span></h1>
+            <p>Reducing Food Waste and Feeding Communities.</p>
+            <div class="hero-actions">
+                <a href="donor-login.html" class="btn btn-primary"><i class="fa-solid fa-heart" style="margin-right: 8px"></i>Donate Food</a>
+                <a href="receiver-login.html" class="btn btn-secondary"><i class="fa-solid fa-magnifying-glass" style="margin-right: 8px"></i>Find Food</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-donations">150</div>
+                    <div class="stat-label">Total Donations</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-donors">42</div>
+                    <div class="stat-label">Total Donors</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-receivers">18</div>
+                    <div class="stat-label">Total Receivers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-served">4,500</div>
+                    <div class="stat-label">People Served</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-num">01</div>
+                    <div class="step-icon">
+                        <i class="fa-solid fa-circle-plus"></i>
+                    </div>
+                    <h3>Step 1</h3>
+                    <p>Donor adds food details, quantity, pickup window, and location in the portal.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">02</div>
+                    <div class="step-icon">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+                    <h3>Step 2</h3>
+                    <p>Nearby receivers and NGOs are notified and browse available donations.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">03</div>
+                    <div class="step-icon">
+                        <i class="fa-solid fa-truck-ramp-box"></i>
+                    </div>
+                    <h3>Step 3</h3>
+                    <p>Receiver accepts the request and collects the food. Waste is minimized!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3>FoodBridge</h3>
+                    <p>Connecting surplus food suppliers directly with local community organizations and shelters to combat hunger and reduce carbon footprint.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Support Portal</h4>
+                    <ul>
+                        <li><a href="donor-login.html">Donor Registration</a></li>
+                        <li><a href="receiver-login.html">Receiver Registration</a></li>
+                        <li><a href="admin-login.html">Admin Login</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FoodBridge. All rights reserved.</p>
+                <div class="footer-policy">
+                    <a href="#" style="margin-right: 15px">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Scripts -->
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

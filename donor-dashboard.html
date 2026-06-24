@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard – FoodBridge</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body id="donor-dashboard-page">
+
+    <div class="dashboard-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-handshake-angle"></i><span>FoodBridge</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="#" class="active" data-tab="overview">
+                        <i class="fa-solid fa-chart-pie"></i><span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-tab="add-food">
+                        <i class="fa-solid fa-circle-plus"></i><span>Add Food</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-tab="donations">
+                        <i class="fa-solid fa-clock-rotate-left"></i><span>My Donations</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-tab="profile">
+                        <i class="fa-solid fa-user-gear"></i><span>Profile</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="#" id="logout-btn" style="color: rgba(255,255,255,0.7); display: flex; align-items: center; gap: 15px; padding: 14px 20px;">
+                    <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Dashboard Header -->
+            <div class="dash-header">
+                <div class="user-info">
+                    <h2>Welcome, <span id="user-display-name">Donor</span></h2>
+                    <span>Food Donor Portal</span>
+                </div>
+                <div class="user-profile-summary">
+                    <div class="user-avatar" id="user-avatar-char">D</div>
+                </div>
+            </div>
+
+            <!-- SECTION 1: OVERVIEW -->
+            <section id="section-overview" class="dash-section active">
+                <div class="dash-stats-grid">
+                    <div class="dash-stat-card">
+                        <div>
+                            <div class="stat-value" id="donor-stat-total">0</div>
+                            <div class="stat-desc">Total Donations</div>
+                        </div>
+                        <div class="stat-icon-wrapper">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                        </div>
+                    </div>
+                    <div class="dash-stat-card">
+                        <div>
+                            <div class="stat-value" id="donor-stat-pending">0</div>
+                            <div class="stat-desc">Pending / Active</div>
+                        </div>
+                        <div class="stat-icon-wrapper">
+                            <i class="fa-solid fa-hourglass-half"></i>
+                        </div>
+                    </div>
+                    <div class="dash-stat-card">
+                        <div>
+                            <div class="stat-value" id="donor-stat-completed">0</div>
+                            <div class="stat-desc">Completed Deliveries</div>
+                        </div>
+                        <div class="stat-icon-wrapper">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent donations block -->
+                <div class="dash-card">
+                    <div class="dash-card-header">
+                        <h3>Recent Food Listings</h3>
+                        <a href="#" onclick="document.querySelector('.sidebar-menu a[data-tab=\'donations\']').click()" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.8rem; border-radius: 6px">View All</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Food Name</th>
+                                    <th>Type</th>
+                                    <th>Quantity</th>
+                                    <th>Pickup Limit</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="donor-recent-table">
+                                <!-- Dynamic listings populated via app.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: ADD FOOD FORM -->
+            <section id="section-add-food" class="dash-section">
+                <div class="dash-card" style="max-width: 800px; margin: 0 auto;">
+                    <div class="dash-card-header">
+                        <h3>Donate Surpluses / Leftover Food</h3>
+                    </div>
+                    <form id="add-food-form">
+                        
+                        <!-- STEP 1: BULK ITEMS LIST BUILDER -->
+                        <div style="background-color: var(--bg-light); padding: 25px; border-radius: var(--border-radius-md); margin-bottom: 30px; border: 1px solid rgba(0,0,0,0.04);">
+                            <h4 style="margin-bottom: 15px; color: var(--primary); font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 10px;">
+                                <i class="fa-solid fa-square-plus" style="color: var(--secondary)"></i>
+                                Step 1: Add Items to Your Bulk Donation List
+                            </h4>
+                            <div class="form-grid" style="grid-template-columns: repeat(4, 1fr); gap: 15px;">
+                                <div class="form-group" style="grid-column: span 2; margin-bottom: 0;">
+                                    <label for="item-name">Food Item Name</label>
+                                    <input type="text" id="item-name" class="form-control" placeholder="e.g. Steamed Basmati Rice">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="item-type">Diet Type</label>
+                                    <select id="item-type" class="form-control">
+                                        <option value="Veg">Vegetarian</option>
+                                        <option value="Non-Veg">Non-Vegetarian</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="item-qty">Quantity</label>
+                                    <input type="text" id="item-qty" class="form-control" placeholder="e.g. 10 kg, 3 bowls">
+                                </div>
+                                <div class="form-group" style="grid-column: span 2; margin-bottom: 0;">
+                                    <label for="item-serves">Est. Servings (People Served)</label>
+                                    <input type="number" id="item-serves" class="form-control" placeholder="e.g. 25" min="1">
+                                </div>
+                                <div style="grid-column: span 2; display: flex; align-items: flex-end; justify-content: flex-end;">
+                                    <button type="button" id="btn-add-item" class="btn btn-secondary" style="width: 100%; padding: 13px 20px; font-size: 0.95rem; border-radius: var(--border-radius-md);">
+                                        <i class="fa-solid fa-plus" style="margin-right: 5px;"></i>Add Item to List
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- DRAFT LIST PREVIEW TABLE -->
+                            <div class="table-responsive" style="margin-top: 25px; background-color: var(--white); border-radius: var(--border-radius-md); border: 1px solid rgba(0,0,0,0.06); box-shadow: inset 0 2px 6px rgba(0,0,0,0.01);">
+                                <table class="data-table" style="font-size: 0.9rem;">
+                                    <thead>
+                                        <tr>
+                                            <th>Food Item</th>
+                                            <th>Type</th>
+                                            <th>Quantity</th>
+                                            <th>Serves</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="draft-items-table-body">
+                                        <tr>
+                                            <td colspan="5" class="text-center" style="color: var(--text-muted); padding: 20px;">No items added to bulk list yet. Please add items using the form above.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- STEP 2: LOGISTICS INFO -->
+                        <h4 style="margin-bottom: 20px; color: var(--primary); font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 10px;">
+                            <i class="fa-solid fa-truck-ramp-box" style="color: var(--secondary)"></i>
+                            Step 2: Pickup details & Logistics
+                        </h4>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="food-prep">Preparation Date & Time</label>
+                                <input type="datetime-local" id="food-prep" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="food-pickup">Pickup Deadline</label>
+                                <input type="datetime-local" id="food-pickup" class="form-control" required>
+                            </div>
+                            <div class="form-group" style="grid-column: span 2;">
+                                <label for="food-loc">Pickup Location / Address</label>
+                                <input type="text" id="food-loc" class="form-control" placeholder="Banquet hall backdoor entrance, Street 10" required>
+                            </div>
+                            <div class="form-group" style="grid-column: span 2;">
+                                <label for="food-desc">General Description & Storage Info (Contain dairy, allergens, etc.)</label>
+                                <textarea id="food-desc" class="form-control" rows="3" style="resize: none;" placeholder="e.g. Prepared for a marriage reception. Packed in sterile aluminum foil containers. Kept heated." required></textarea>
+                            </div>
+                            <div class="form-group" style="grid-column: span 2;">
+                                <label>Upload Food Image</label>
+                                <div class="upload-container" id="image-upload-zone">
+                                    <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                                    <div class="upload-text">Click here to upload food image</div>
+                                </div>
+                                <input type="file" id="food-image" accept="image/*" style="display: none;">
+                            </div>
+                            <div class="form-actions-row">
+                                <button type="button" class="btn btn-outline" id="btn-clear-donation">Clear All</button>
+                                <button type="submit" class="btn btn-primary">List Donation</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- SECTION 3: MY DONATIONS -->
+            <section id="section-donations" class="dash-section">
+                <div class="dash-card">
+                    <div class="dash-card-header">
+                        <h3>Donation History & Tracking</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Food Name</th>
+                                    <th>Type</th>
+                                    <th>Quantity / Servings</th>
+                                    <th>Pickup Deadline</th>
+                                    <th>Status</th>
+                                    <th>Actions / Log</th>
+                                </tr>
+                            </thead>
+                            <tbody id="donor-all-table">
+                                <!-- Dynamic contents -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: PROFILE -->
+            <section id="section-profile" class="dash-section">
+                <div class="dash-card profile-card">
+                    <div class="dash-card-header">
+                        <h3>Edit Contact Profile</h3>
+                    </div>
+                    <form id="donor-profile-form">
+                        <div class="form-group">
+                            <label for="prof-name">Establishment Name</label>
+                            <input type="text" id="prof-name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="prof-phone">Phone Number</label>
+                            <input type="tel" id="prof-phone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="prof-email">Email Address (Cannot Change)</label>
+                            <input type="email" id="prof-email" class="form-control" readonly style="background-color: var(--bg-light); cursor: not-allowed;">
+                        </div>
+                        <div class="form-group">
+                            <label for="prof-address">Establishment Location</label>
+                            <input type="text" id="prof-address" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="prof-pass">New Password (Leave blank to keep current)</label>
+                            <input type="password" id="prof-pass" class="form-control" placeholder="••••••••">
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Save Profile Changes</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JS Scripts -->
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

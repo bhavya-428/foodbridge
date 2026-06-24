@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us – FoodBridge</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body id="about-page">
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <i class="fa-solid fa-handshake-angle"></i>Food<span class="logo-accent">Bridge</span>
+                </a>
+                <button class="nav-toggle" aria-label="Toggle Navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="donor-login.html">Donor</a></li>
+                    <li><a href="receiver-login.html">Receiver</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="admin-login.html">Admin</a></li>
+                 
+                </ul>
+                <div class="nav-auth">
+                    <a href="donor-login.html" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.85rem;">Donate Food</a>
+                    <a href="receiver-login.html" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem; background-color: var(--secondary)">Find Food</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        <section class="about-hero">
+            <h2 class="section-title">About FoodBridge</h2>
+            <p style="color: var(--text-muted); max-width: 700px; margin: 20px auto 0 auto; font-size: 1.1rem">
+                We bridge the gap between food surplus and food scarcity, building a sustainable future.
+            </p>
+        </section>
+        <section class="about-content">
+            <div class="about-text">
+                <h2>Our Story & Mission</h2>
+                <p>Millions of tons of edible food go to waste daily from banquets, corporate events, and restaurants, while thousands of people in our local communities suffer from lack of nutrition.</p>
+                <p><strong>FoodBridge</strong> is a dedicated nonprofit portal designed to tackle both problems simultaneously. By providing food donors with a seamless way to list clean, surplus leftovers, we alert registered receivers and NGOs who collect and distribute food immediately.</p>
+                <p>Together, we prevent food wastage, reduce carbon footprints, and help sustain shelters, community kitchens, and individuals in need.</p>
+            </div>
+            <div class="about-img-box">
+                <div class="about-img-placeholder">
+                    <i class="fa-solid fa-seedling"></i>
+                    <h3>Empowering Communities</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 10px">Connecting donors directly with local organizations for immediate distribution.</p>
+                </div>
+            </div>
+        </section>
+        <section class="mission-vision">
+            <div class="mission-box">
+                <h3><i class="fa-solid fa-bullseye" style="margin-right: 10px"></i>Our Mission</h3>
+                <p>To reduce global food waste and end local food insecurity by establishing a digital network that makes sharing leftover food safe, fast, and accessible to everyone.</p>
+            </div>
+            <div class="vision-box">
+                <h3><i class="fa-solid fa-eye" style="margin-right: 10px"></i>Our Vision</h3>
+                <p>A world where food waste is zero, and community networks automatically redirect food resources to ensure no individual goes to sleep hungry.</p>
+            </div>
+        </section>
+    </div>
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3>FoodBridge</h3>
+                    <p>Connecting surplus food suppliers directly with local community organizations and shelters to combat hunger and reduce carbon footprint.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Support Portal</h4>
+                    <ul>
+                        <li><a href="donor-login.html">Donor Registration</a></li>
+                        <li><a href="receiver-login.html">Receiver Registration</a></li>
+                        <li><a href="admin-login.html">Admin Login</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FoodBridge. All rights reserved.</p>
+                <div class="footer-policy">
+                    <a href="#" style="margin-right: 15px">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- JS Scripts -->
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

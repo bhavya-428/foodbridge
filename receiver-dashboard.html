@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receiver Dashboard – FoodBridge</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body id="receiver-dashboard-page">
+
+    <div class="dashboard-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-handshake-angle"></i><span>FoodBridge</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="#" class="active" data-tab="overview">
+                        <i class="fa-solid fa-chart-pie"></i><span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-tab="available">
+                        <i class="fa-solid fa-utensils"></i><span>Available Food</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-tab="requests">
+                        <i class="fa-solid fa-clock-rotate-left"></i><span>My Requests</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-tab="profile">
+                        <i class="fa-solid fa-user-gear"></i><span>Profile</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="#" id="logout-btn" style="color: rgba(255,255,255,0.7); display: flex; align-items: center; gap: 15px; padding: 14px 20px;">
+                    <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Dashboard Header -->
+            <div class="dash-header">
+                <div class="user-info">
+                    <h2>Welcome, <span id="user-display-name">Receiver NGO</span></h2>
+                    <span>Receiver / NGO Portal</span>
+                </div>
+                <div class="user-profile-summary">
+                    <div class="user-avatar" id="user-avatar-char">R</div>
+                </div>
+            </div>
+
+            <!-- SECTION 1: OVERVIEW -->
+            <section id="section-overview" class="dash-section active">
+                <div class="dash-stats-grid">
+                    <div class="dash-stat-card">
+                        <div>
+                            <div class="stat-value" id="receiver-stat-available">0</div>
+                            <div class="stat-desc">Nearby Available Listings</div>
+                        </div>
+                        <div class="stat-icon-wrapper">
+                            <i class="fa-solid fa-bowl-food"></i>
+                        </div>
+                    </div>
+                    <div class="dash-stat-card">
+                        <div>
+                            <div class="stat-value" id="receiver-stat-accepted">0</div>
+                            <div class="stat-desc">Active Requests</div>
+                        </div>
+                        <div class="stat-icon-wrapper">
+                            <i class="fa-solid fa-hourglass-half"></i>
+                        </div>
+                    </div>
+                    <div class="dash-stat-card">
+                        <div>
+                            <div class="stat-value" id="receiver-stat-completed">0</div>
+                            <div class="stat-desc">Completed Rescues</div>
+                        </div>
+                        <div class="stat-icon-wrapper">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Requests table -->
+                <div class="dash-card">
+                    <div class="dash-card-header">
+                        <h3>Active Reservations</h3>
+                        <a href="#" onclick="document.querySelector('.sidebar-menu a[data-tab=\'requests\']').click()" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.8rem; border-radius: 6px">View History</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Food Name</th>
+                                    <th>Donor Name</th>
+                                    <th>Quantity / Servings</th>
+                                    <th>Pickup Deadline</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="receiver-recent-table">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: AVAILABLE DONATIONS GRID -->
+            <section id="section-available" class="dash-section">
+                <!-- Search & Filters -->
+                <div class="filter-bar">
+                    <div class="filter-input">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <input type="text" id="search-food" class="form-control" placeholder="🔍 Search by food name, location, or donor...">
+                        </div>
+                    </div>
+                    <div class="filter-select">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <select id="filter-type" class="form-control">
+                                <option value="All">All Food Types</option>
+                                <option value="Veg">Vegetarian Only</option>
+                                <option value="Non-Veg">Non-Vegetarian Only</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cards list -->
+                <div class="donations-grid" id="available-donations-grid">
+                    <!-- Loaded dynamically via app.js -->
+                </div>
+            </section>
+
+            <!-- SECTION 3: REQUESTS & HISTORY -->
+            <section id="section-requests" class="dash-section">
+                <div class="dash-card">
+                    <div class="dash-card-header">
+                        <h3>My Requested Donations Log</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Food Name</th>
+                                    <th>Donor</th>
+                                    <th>Type</th>
+                                    <th>Quantity / Servings</th>
+                                    <th>Status</th>
+                                    <th>Action Log</th>
+                                </tr>
+                            </thead>
+                            <tbody id="receiver-requests-table">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: PROFILE -->
+            <section id="section-profile" class="dash-section">
+                <div class="dash-card profile-card">
+                    <div class="dash-card-header">
+                        <h3>Edit Organization Profile</h3>
+                    </div>
+                    <form id="receiver-profile-form">
+                        <div class="form-group">
+                            <label for="prof-org">Organization Name</label>
+                            <input type="text" id="prof-org" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="prof-contact">Contact Person Name</label>
+                            <input type="text" id="prof-contact" class="form-control" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="prof-phone">Phone Number</label>
+                                <input type="tel" id="prof-phone" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prof-served">Daily Serving Capacity (People)</label>
+                                <input type="number" id="prof-served" class="form-control" required min="1">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="prof-email">Email Address (Cannot Change)</label>
+                            <input type="email" id="prof-email" class="form-control" readonly style="background-color: var(--bg-light); cursor: not-allowed;">
+                        </div>
+                        <div class="form-group">
+                            <label for="prof-address">Center Location / Address</label>
+                            <input type="text" id="prof-address" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="prof-pass">New Password (Leave blank to keep current)</label>
+                            <input type="password" id="prof-pass" class="form-control" placeholder="••••••••">
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Save Profile Details</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- DETAILS OVERLAY MODAL -->
+    <div class="modal-backdrop" id="view-details-modal">
+        <div class="modal-content">
+            <button class="modal-close-btn" id="modal-close">&times;</button>
+            <div class="modal-header">
+                <h3 id="modal-food-name">Food Title</h3>
+                <span id="modal-food-type" class="badge">Veg</span>
+            </div>
+            
+            <div class="modal-grid">
+                <div class="modal-grid-item">
+                    <strong>Donor Name</strong>
+                    <span id="modal-donor">Palace Hotel</span>
+                </div>
+                <div class="modal-grid-item">
+                    <strong>Donor Contact</strong>
+                    <span id="modal-donor-contact">9876543210</span>
+                </div>
+                <div class="modal-grid-item">
+                    <strong>Quantity Details</strong>
+                    <span id="modal-qty">15 kg</span>
+                </div>
+                <div class="modal-grid-item">
+                    <strong>Est. Servings</strong>
+                    <span id="modal-serves">30 People</span>
+                </div>
+                <div class="modal-grid-item">
+                    <strong>Preparation Time</strong>
+                    <span id="modal-prep">10:00 AM</span>
+                </div>
+                <div class="modal-grid-item">
+                    <strong>Pickup Deadline</strong>
+                    <span id="modal-pickup">1:00 PM</span>
+                </div>
+                <div class="modal-grid-item" style="grid-column: span 2;">
+                    <strong>Collection Address</strong>
+                    <span id="modal-location">City Centre</span>
+                </div>
+            </div>
+
+            <div class="modal-desc-box">
+                <h5>Special Instructions</h5>
+                <p id="modal-desc">No special instructions</p>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="document.getElementById('view-details-modal').classList.remove('active')">Cancel</button>
+                <button class="btn btn-primary" id="modal-accept-btn">Accept Donation</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS Scripts -->
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
